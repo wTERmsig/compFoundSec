@@ -1,0 +1,22 @@
+# --- เนื้อหาหนังสือ (ลิขสิทธิ์ผู้เขียน) — ห้าม redistribute ---
+# สไลด์ที่ตัด, PDF เสริมของผู้เขียน, และ zip ของ pack
+# โหลดต้นฉบับได้จากหน้าทางการ (ดู README)
+*.pdf
+*.zip
+
+# --- NotebookLM study pack ส่วนตัว (prompts, supplement, page map, audio log) ---
+/lecture/
+AUDIO_PROGRESS.md
+
+# --- วัตถุดิบดิบ + ไฟล์กลางทางตอนตัด ---
+/assets/
+
+# --- ไฟล์ตัวอย่าง/ไบนารีของ lab — โหลดจาก companion site ไม่ commit ---
+/lab/starter-files/
+
+# --- Python cache จากตอนตัดสไลด์ ---
+__pycache__/
+*.pyc
+
+# --- macOS ---
+.DS_Store

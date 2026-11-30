@@ -1,64 +1,42 @@
-# Computer Security: The Foundations — ชุดเรียนด้วยตัวเอง
+# Computer Security: The Foundations — บันทึกการเรียนด้วยตัวเอง
 
-จัดระเบียบเป็น 2 กลุ่ม: **ของที่ใช้จริง** (root) กับ **ต้นทางที่เอามาตัด** (`sources/`)
+สนใจด้าน **computer security** อยู่แล้ว เลยไปเจอหนังสือ *Computer Security: The Foundations* ของ **Krerk Piromsopa, Ph.D.** (Chulalongkorn University) ที่เปิดให้อ่านฟรี เลยหยิบมาเรียนและฝึกทำ lab เอง repo นี้คือสรุปที่เขียนเองระหว่างอ่าน + environment ที่ตั้งไว้ฝึกทำ class activities
+
+📖 หนังสือ/แหล่งอ้างอิงทางการ: https://www.cp.eng.chula.ac.th/~krerk/books/ComputerSecurity/
+
+> หมายเหตุ: repo นี้ **ไม่มีตัวหนังสือหรือสไลด์** — นั่นเป็นลิขสิทธิ์ของผู้เขียน ถ้าอยากได้ตัวเต็มโหลดจากหน้าทางการด้านบน ที่อยู่ในนี้คือโน้ตสรุปที่เขียนเอง กับสคริปต์ตั้ง lab
+
+## มีอะไรใน repo นี้
 
 ```
-compFoundSec/
-├── pack/        ← ใช้จริง: 34 แหล่งข้อมูลที่โหลดเข้า NotebookLM
-├── lab/         ← ใช้จริง: environment ฝึกทำ lab (พร้อมรัน)
-├── CompSec_Foundations_NotebookLM_Pack.zip   ← ใช้จริง: pack แบบ zip (ไว้ดาวน์โหลด/อัปซ้ำ)
-├── AUDIO_PROGRESS.md   ← บันทึกสถานะการสร้างเสียง (เสร็จครบ 24 ตอน)
-├── README.md    ← ไฟล์นี้
-└── sources/     ← ต้นทาง: ของที่เอามา "ตัด/สกัด" ไม่ต้องใช้ประจำวัน
+├── summaries/     สรุปแต่ละ part เขียนเองจากการอ่าน (แนวคิดหลัก + "ทำไม")
+│   ├── part-a-foundations.md                 บท 1–5  (threat model, auth, authz, audit, integrity)
+│   ├── part-b-crypto-software-network.md     บท 6–10 (crypto, software, network, forensics, AI/ML)
+│   └── part-c-attacks-defenses.md            บท 11–15 (buffer overflow, injection, physical, malware, cloud)
+└── lab/           environment ฝึกทำ class activities
+    ├── ROADMAP.md     เรียนจบบทไหน → ทำ Activity ไหน (Activity# = Chapter#)
+    ├── run-lab.sh     เข้า lab container คำสั่งเดียว
+    ├── Dockerfile     image amd64 (debian + gcc, gdb, openssl, nmap, sleuthkit, testdisk ฯลฯ)
+    ├── Vagrantfile    ทางเลือก VM (networking จริงสำหรับ Activity 8/13)
+    └── README.md      วิธีใช้ lab เต็ม ๆ
 ```
 
-Notebook: https://notebook.google.com/notebook/1e898437-df9d-4bb4-8c91-45cf6842cb1f
+## สรุป (summaries/)
+โน้ตย่อแนวคิดหลักของแต่ละบท เขียนด้วยคำตัวเอง ไม่ได้คัดลอกหนังสือ — ใช้ทบทวนก่อนสอบ/สัมภาษณ์
+หนังสือแบ่งเป็น 15 บท จัดเป็น 3 part: A = รากฐาน, B = การป้องกันเชิงเทคนิค, C = การโจมตีและการป้องกัน
 
----
+## Lab (lab/)
+หนังสือมี class activities ให้ลงมือทำจริง ผมตั้ง Docker image ไว้ให้ครบเครื่องมือ รันได้แม้บน Apple Silicon (build เป็น amd64 ให้ตรงกับใบงาน x86-64)
 
-## ✅ ของที่ใช้จริง
-
-### `pack/` — 34 แหล่งข้อมูล NotebookLM
-ทั้งหมดนี้ถูกโหลดเข้า notebook แล้ว
-
-| กลุ่ม | ไฟล์ | มาจาก |
-|---|---|---|
-| **A1–A7** | บทที่ 1–5 (intro, auth, authz, audit, integrity) ตัดตามหัวข้อ | ตัดจากหนังสือ |
-| **B1–B8** | crypto, software sec, network, forensics, AI/ML | ตัดจากหนังสือ |
-| **C1–C6** | buffer overflow, input validation, physical, malware, cloud | ตัดจากหนังสือ |
-| **D1–D3** | Activities + case study IMSI catcher (Appendix A, B) | ตัดจากหนังสือ |
-| **G0** | Glossary | ตัดจากหนังสือ |
-| **E1, E2** | Study guide (self-check + เฉลย), Reference cards | จาก `sources/student-package` |
-| **S0, S1** | Supplement (สูตร/errata), Page map (ชี้หน้า+รูปสำคัญ) | เขียนเอง |
-| **P0** | Audio prompts (24 ตอน) | เขียนเอง |
-| **Q0, Q1, Q2** | Quiz prompts, Self-check prompts, Lab prompts | เขียนเอง |
-| **L0** | Lab setup ของเครื่องนี้ | เขียนเอง |
-
-### `lab/` — environment ฝึกทำ lab (พร้อมรัน)
-Docker image `seccourse-lab:amd64` build + ทดสอบแล้ว ดูวิธีใช้ใน `lab/README.md`
 ```sh
-cd lab && ./run-lab.sh
+cd lab
+docker build --platform linux/amd64 -t seccourse-lab:amd64 .   # ครั้งแรก
+./run-lab.sh
 ```
-ข้างในมี: `run-lab.sh`, `Dockerfile`, `Vagrantfile`, `README.md`, และ `starter-files/`
-(simple_web_server.py, exif-sample.jpg, disk.img 4GB, victim-2020, wordlist)
 
-> หมายเหตุ: `lab/` หนัก ~4GB เพราะ `disk.img` ของ Activity 9 — เป็นของที่ใช้จริง ไม่ใช่ขยะ
+**Activity เรียงตามบท** (ไม่ใช่ 1-2-3-4) ดูลำดับใน [`lab/ROADMAP.md`](lab/ROADMAP.md)
+ไฟล์ starter ของแต่ละ activity เป็นของผู้เขียน โหลดจาก [companion site](https://www.cp.eng.chula.ac.th/~krerk/books/ComputerSecurity/) แล้ววางใน `lab/starter-files/`
 
-### `CompSec_Foundations_NotebookLM_Pack.zip`
-= `pack/` ทั้งหมดแบบ zip ไว้ดาวน์โหลดหรืออัปโหลดเข้า notebook ใหม่ทีเดียว
-ถ้าแก้ไฟล์ใน `pack/` แล้วอยากให้ zip ตรงกัน ให้ zip ใหม่
-
----
-
-## 📦 `sources/` — ต้นทางที่เอามาตัด (เก็บไว้อ้างอิง)
-
-| ไฟล์ | คืออะไร | เอาไปทำอะไร |
-|---|---|---|
-| `ComputerSecurity-TheFoundations.pdf` | หนังสือเล่มเต็ม 437 หน้า | ตัดเป็น A1–G0 ใน `pack/` |
-| `student-package/` | ชุดเสริมของผู้เขียน (handouts, labs, starter-files, study guide, reference cards, LICENSE) | ดึง E1, E2 เข้า pack / ดึง Dockerfile + starter files ไป `lab/` |
-| `student-package.zip` | ตัวเดียวกันแบบ zip (ต้นฉบับ) | archival |
-| `work/` | ไฟล์กลางทางตอนตัด (full.txt, raw.txt, index.txt, captions.txt, notes.py, splits.tsv) | ใช้ตอน build pack — `splits.tsv` คือช่วงหน้าที่ใช้ตัดแต่ละไฟล์ |
-
-ของใน `sources/` ไม่ต้องแตะระหว่างเรียน เก็บไว้เผื่ออยากตัดใหม่/ตรวจย้อน
-`student-package/labs/` และ `starter-files/` ตัวจริงที่พร้อมใช้ถูก copy ไป `lab/` แล้ว
-# compFoundSec
+## ⚠️ ความปลอดภัย & ลิขสิทธิ์
+- Lab มีเทคนิคโจมตีจริงเพื่อการศึกษาเชิงป้องกัน ทำได้เฉพาะเครื่อง/เป้าหมายที่เราเป็นเจ้าของหรือได้รับอนุญาต การสแกน/เข้าถึงโดยไม่ได้รับอนุญาตผิดกฎหมาย
+- เนื้อหาหนังสือ สไลด์ และไฟล์ตัวอย่างเป็นลิขสิทธิ์ของ Krerk Piromsopa — repo นี้ไม่ได้ redistribute สิ่งเหล่านั้น มีแต่งานที่ผมเขียน/ตั้งค่าเอง เครดิตหนังสือต้นทางตามลิงก์ด้านบน
