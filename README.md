@@ -1,7 +1,6 @@
 # Computer Security: The Foundations — Labs & Notes
 
-Repo เก็บงาน lab, ผลการทดลอง, และบันทึก/วิเคราะห์ประกอบ class activities ของหนังสือ *Computer Security: The Foundations* โดย Krerk Piromsopa, Ph.D. (Chulalongkorn University)
-
+เก็บงาน lab, ผลการทดลอง จากหนังสือ
 อ้างอิง: https://www.cp.eng.chula.ac.th/~krerk/books/ComputerSecurity/
 
 เนื้อหาหนังสือ สไลด์ และไฟล์ตัวอย่างเป็นลิขสิทธิ์ของผู้เขียน ไม่ได้รวมไว้ใน repo นี้ — โหลดจากหน้าอ้างอิงด้านบน
@@ -33,6 +32,3 @@ docker build --platform linux/amd64 -t seccourse-lab:amd64 .   # ครั้ง
 Activity เรียงตามบท (ไม่ใช่ 1-2-3-4) — ดู [`lab/ROADMAP.md`](lab/ROADMAP.md)
 ไฟล์ starter ของแต่ละ activity โหลดจาก [companion site](https://www.cp.eng.chula.ac.th/~krerk/books/ComputerSecurity/) วางใน `lab/starter-files/`
 
-## หมายเหตุ
-
-Lab มีเทคนิคโจมตีจริงเพื่อการศึกษาเชิงป้องกัน ใช้ได้เฉพาะเครื่อง/เป้าหมายที่เป็นเจ้าของหรือได้รับอนุญาต การสแกนหรือเข้าถึงโดยไม่ได้รับอนุญาตผิดกฎหมาย
